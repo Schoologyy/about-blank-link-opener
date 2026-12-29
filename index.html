@@ -36,13 +36,22 @@
     input:focus { border-color: #a892ff; box-shadow: 0 0 0 3px rgb(168 146 255 / 18%); }
     button { width: 100%; min-height: 52px; margin-top: 14px; border: 0; border-radius: 11px; color: #171326; background: #b8a7ff; font: inherit; font-weight: 750; cursor: pointer; transition: background .15s, transform .15s; }
     button:hover { background: #c8bbff; transform: translateY(-1px); }
-    button:focus-visible, a:focus-visible { outline: 3px solid #e0d9ff; outline-offset: 3px; }
+    button:focus-visible { outline: 3px solid #e0d9ff; outline-offset: 3px; }
     .hint { min-height: 20px; margin: 12px 2px 0; color: #929bb0; font-size: 12px; line-height: 1.55; }
     .hint.error { color: #ff9eaa; }
+    .popular { margin-top: 25px; }
+    .popular h2 { margin: 0 0 12px; color: #d4d8e3; font-size: 13px; font-weight: 650; }
+    .site-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+    .site-link { min-height: 42px; margin: 0; padding: 8px 10px; border: 1px solid #343b50; border-radius: 10px; color: #c8cddd; background: #191d2a; font-size: 12px; font-weight: 600; }
+    .site-link:hover { border-color: #7668a9; color: #fff; background: #25253a; }
     .note { display: flex; gap: 12px; margin-top: 20px; padding: 15px 16px; border: 1px solid #292f40; border-radius: 12px; color: #9ca5b8; font-size: 12px; line-height: 1.6; }
     .note strong { color: #d4d8e3; }
     .note-icon { flex: 0 0 auto; color: #b8a7ff; }
-    @media (max-width: 480px) { .brand { margin-bottom: 38px; } form { padding: 17px; } }
+    @media (max-width: 480px) {
+      .brand { margin-bottom: 38px; }
+      form { padding: 17px; }
+      .site-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body>
@@ -61,6 +70,20 @@
       <p class="hint" id="hint" role="status" aria-live="polite">Only http and https links are supported.</p>
     </form>
 
+    <section class="popular" aria-labelledby="popular-title">
+      <h2 id="popular-title">Popular sites <span aria-hidden="true">·</span> quick open</h2>
+      <div class="site-list">
+        <button class="site-link" type="button" data-url="https://www.google.com/">Google</button>
+        <button class="site-link" type="button" data-url="https://www.youtube.com/">YouTube</button>
+        <button class="site-link" type="button" data-url="https://www.wikipedia.org/">Wikipedia</button>
+        <button class="site-link" type="button" data-url="https://www.reddit.com/">Reddit</button>
+        <button class="site-link" type="button" data-url="https://github.com/">GitHub</button>
+        <button class="site-link" type="button" data-url="https://www.twitch.tv/">Twitch</button>
+        <button class="site-link" type="button" data-url="https://www.instagram.com/">Instagram</button>
+        <button class="site-link" type="button" data-url="https://discord.com/">Discord</button>
+      </div>
+    </section>
+
     <div class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><span><strong>Why not keep the about:blank address?</strong><br>Many sites, including YouTube, block being embedded inside another page. This opens the site directly so it can load normally.</span></div>
   </main>
   <script>
@@ -70,8 +93,16 @@
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      const value = input.value.trim();
-      if (!value) {
+      openDestination(input.value);
+    });
+
+    document.querySelectorAll(".site-link").forEach((button) => {
+      button.addEventListener("click", () => openDestination(button.dataset.url));
+    });
+
+    function openDestination(value) {
+      const trimmedValue = value.trim();
+      if (!trimmedValue) {
         showError("Enter a website URL to continue.");
         input.focus();
         return;
@@ -79,7 +110,7 @@
 
       let destination;
       try {
-        destination = new URL(/^[a-z][a-z\d+.-]*:/i.test(value) ? value : `https://${value}`);
+        destination = new URL(/^[a-z][a-z\d+.-]*:/i.test(trimmedValue) ? trimmedValue : `https://${trimmedValue}`);
       } catch {
         showError("That doesn't look like a valid URL. Check it and try again.");
         input.focus();
@@ -100,7 +131,7 @@
       tab.location.href = destination.href;
       hint.classList.remove("error");
       hint.textContent = `Opening ${destination.hostname} in a new tab.`;
-    });
+    }
 
     function showError(message) {
       hint.textContent = message;
