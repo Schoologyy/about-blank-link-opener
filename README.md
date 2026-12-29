@@ -6,8 +6,8 @@ Opening the destination directly avoids iframe restrictions used by sites such a
 
 ## Deploy with GitHub Pages
 
-The included GitHub Actions workflow deploys the site when changes are pushed to `main` and can also be run manually from the **Actions** tab. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions** if it is not already selected.
+In the repository settings, open **Pages** and set **Build and deployment** to **Deploy from a branch**, select `main` and `/(root)`, then save. GitHub Pages will publish future commits automatically.
 
-Once the first deployment finishes, the site will be available at:
+The site is available at:
 
 <https://schoologyy.github.io/about-blank-link-opener/>
