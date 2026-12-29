@@ -1,8 +1,8 @@
 # About Blank Link Opener
 
-A lightweight, dependency-free page where you can enter a URL and open it in a new tab. The tab is created as `about:blank` and then navigates directly to the destination. URLs are restricted to `http` and `https`.
+A lightweight, dependency-free page where you can enter a URL and display it inside a new `about:blank` tab. The tab stays at `about:blank`; the destination loads in an iframe. URLs are restricted to `http` and `https`.
 
-Opening the destination directly avoids iframe restrictions used by sites such as YouTube. The destination URL will appear in the new tab's address bar after it loads; a page cannot reliably keep `about:blank` in the address bar while showing sites that block iframe embedding.
+The page also includes one-click shortcuts for popular websites. Some sites, including YouTube, prevent embedding and may show a refusal message. This restriction is controlled by each destination website.
 
 ## Deploy with GitHub Pages
 
